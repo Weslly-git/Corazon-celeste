@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi amor 💗</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+}
+
+.container {
+  max-width: 90%;
+  background: rgba(255,255,255,0.85);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+#texto {
+  font-size: 16px;
+  color: #444;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+#btn-siguiente {
+  display: none;
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #8fd3ff;
+  color: white;
+  cursor: pointer;
+}
+
+#apartado-corazon {
+  display: none;
+  text-align: center;
+}
+
+#apartado-corazon img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #8fd3ff;
+}
+
+#texto-final {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="apartado-texto">
+  <div id="texto"></div>
+  <button id="btn-siguiente">Siguiente</button>
+</div>
+
+<div class="container" id="apartado-corazon">
+  <img src="Img/tenor (9).gif" alt="Mi amor">
+  <div id="texto-final"></div>
+</div>
+
+<script>
+const textoLargo = `encontré lo más bello del mundo a tu lado corazón sos la niña más bella y prechocha del mundo, a pasado meses y cada día te amo más y más, yo voy amarte todo lo días de mi vida te voy a consentir Te voy a felicitar por todo hasta cuando deje de respirar, yo voy a estar pegado a ti amor, viendo cómo estás viendo cómo as estado de salud amor, te amo mucho amor, que te recuperes de cualquier gripe o dolor de cabeza tu niño te ama mucho, no sabes cómo preocupo por vos, te amo tanto, sos la niña más bella de todo el mundo, te adoro con todo mi corazón, gracias amor, por siempre estar ahí ameoshito gracias por siempre poder estar a tu lado amor 😭💗 te amo mucho lokita bella, siempre vas a hacer mi cachetona bella mi niña, mi bebita preciosa que le voy a dar amor siempre, sos lo más maravilloso del mundo pude conocer tanta cosas contigo, del día que te dije te amo amor, no me arrepiento en nada fue lo más feliz que me puse por qué de ahí comenzó todo, y gracias a Dios te tengo amor, siempre voy a estar aquí para vos mi niña, sos lo más bello y precioso del mundo, quiero verte de viejita 😭💗 quiero abrazarte y besarte amor, 😭💗 sentirte cerca de mí y nunca despegarme de vos, te amo amor`;
+
+const textoFinal = `estuve buscando corazones y encontré ese amor 🩵
+el corazón que más me gustó 😭
+porque tiene un lindo significado
+lealtad y amor puro, amor sincero
+siempre voy a estar para vos amor
+con todo mi amor 😭🩵
+te adoro tanto mi niña bella
+sos lo más bello que tengo 😭💗 corazón`;
+
+let i = 0;
+const velocidad = 30;
+const contenedorTexto = document.getElementById("texto");
+const btnSiguiente = document.getElementById("btn-siguiente");
+
+function escribir() {
+  if (i < textoLargo.length) {
+    contenedorTexto.textContent += textoLargo.charAt(i);
+    i++;
+    setTimeout(escribir, velocidad);
+  } else {
+    btnSiguiente.style.display = "inline-block"; // mostrar botón al terminar
+  }
+}
+
+btnSiguiente.addEventListener("click", () => {
+  document.getElementById("apartado-texto").style.display = "none";
+  document.getElementById("apartado-corazon").style.display = "block";
+  document.getElementById("texto-final").textContent = textoFinal;
+});
+
+escribir();
+</script>
+
+</body>
+</html>
